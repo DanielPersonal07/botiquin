@@ -13,6 +13,10 @@
       "nombre": "Mente saturada, estrés"
     },
     {
+      "id": "cansancio",
+      "nombre": "Sin energía, cansado"
+    },
+    {
       "id": "emocion",
       "nombre": "Atrapado en una emoción"
     },
@@ -413,6 +417,329 @@
       "lectura": "creencias-genios"
     },
     {
+      "id": "codigo-autopolaridad",
+      "titulo": "Código de autopolaridad",
+      "subtitulo": "Doce posiciones de las manos, en cuatro tríadas",
+      "sesion": 8,
+      "tipo": "guiada",
+      "minutos": 15,
+      "requisitos": [
+        "sentado"
+      ],
+      "estados": {
+        "cansancio": 1,
+        "saturacion": 1,
+        "disperso": 2,
+        "dormir": 2
+      },
+      "para_que": "Equilibrar la energía del cuerpo con las manos, en doce posiciones agrupadas en cuatro tríadas: fuego, aire, agua y tierra. Puedes hacer el código completo o solo la tríada que necesites.",
+      "cuando": "Cuando te falta energía, cargas tensión o necesitas un reinicio. Si vas con poco tiempo, elige una sola tríada.",
+      "pasos": [
+        "Siéntate cómodo, con la espalda recta y los pies apoyados en el suelo.",
+        "La voz te dice dónde va cada mano. Mantén cada posición 40 segundos.",
+        "En las posiciones 6 y 9 se hace primero con el pie derecho y después con el izquierdo.",
+        "Al acabar cada tríada suena un cuenco y puedes soltar las manos."
+      ],
+      "audio": "codigo-autopolaridad",
+      "triadas": [
+        {
+          "id": "fuego",
+          "nombre": "Fuego",
+          "icono": "🔥",
+          "lema": "Vitalidad y poder metabólico",
+          "cuando": "Cuando te falta energía o tienes la mente espesa.",
+          "desde": "fuego",
+          "hasta": "aire",
+          "minutos": 3,
+          "estados": {
+            "cansancio": 1,
+            "disperso": 2
+          }
+        },
+        {
+          "id": "aire",
+          "nombre": "Aire",
+          "icono": "💨",
+          "lema": "Movimiento y resiliencia nerviosa",
+          "cuando": "Cuando cargas tensión en los hombros o le das demasiadas vueltas a las cosas.",
+          "desde": "aire",
+          "hasta": "agua",
+          "minutos": 4,
+          "estados": {
+            "saturacion": 1,
+            "bucle": 2,
+            "ansiedad": 2
+          }
+        },
+        {
+          "id": "agua",
+          "nombre": "Agua",
+          "icono": "💧",
+          "lema": "Fluidez y liberación somática",
+          "cuando": "Para soltar lo que guarda el cuerpo, calmarte y dormir mejor.",
+          "desde": "agua",
+          "hasta": "tierra",
+          "minutos": 4,
+          "estados": {
+            "dormir": 1,
+            "emocion": 2,
+            "ansiedad": 2
+          }
+        },
+        {
+          "id": "tierra",
+          "nombre": "Tierra",
+          "icono": "🌱",
+          "lema": "Estructura y salud intestinal",
+          "cuando": "Para sentirte firme, soltar el cuello y cuidar la digestión.",
+          "desde": "tierra",
+          "hasta": "final",
+          "minutos": 3,
+          "estados": {
+            "saturacion": 2,
+            "confianza": 2
+          }
+        }
+      ],
+      "posiciones": [
+        {
+          "triada": "fuego",
+          "n": "1",
+          "titulo": "Frente y nuca",
+          "manos": "Mano derecha sobre la frente, con los ojos suavemente cerrados. Mano izquierda en la nuca, en la base del cráneo, sobre el hueso occipital.",
+          "para": "Alivia la fatiga visual y aclara la mente.",
+          "laminas": [
+            {
+              "src": "img/autopolaridad/p01.svg",
+              "alt": "Posición 1: Mano derecha sobre la frente, con los ojos suavemente cerrados. Mano izquierda en la nuca, en la base del cráneo, sobre el hueso occipital."
+            }
+          ]
+        },
+        {
+          "triada": "fuego",
+          "n": "2",
+          "titulo": "Pecho y zona lumbar",
+          "manos": "Mano derecha en el centro del pecho, sobre el esternón. Mano izquierda en la espalda, en la zona lumbar, a la misma altura que la mano derecha.",
+          "para": "Regula la digestión física y emocional, y enciende la fuerza de voluntad.",
+          "laminas": [
+            {
+              "src": "img/autopolaridad/p02.svg",
+              "alt": "Posición 2: Mano derecha en el centro del pecho, sobre el esternón. Mano izquierda en la espalda, en la zona lumbar, a la misma altura que la mano derecha."
+            }
+          ]
+        },
+        {
+          "triada": "fuego",
+          "n": "3",
+          "titulo": "Nuca y muslo",
+          "manos": "Mano derecha en la nuca, en la base del cráneo. Mano izquierda sobre el muslo izquierdo, apoyada con firmeza.",
+          "para": "Ancla la vitalidad en las piernas, mejora la circulación e impulsa la acción.",
+          "laminas": [
+            {
+              "src": "img/autopolaridad/p03.svg",
+              "alt": "Posición 3: Mano derecha en la nuca, en la base del cráneo. Mano izquierda sobre el muslo izquierdo, apoyada con firmeza."
+            }
+          ]
+        },
+        {
+          "triada": "aire",
+          "n": "4",
+          "titulo": "Hombros",
+          "manos": "Cruza los brazos sobre el pecho. Mano derecha sujetando el hombro izquierdo. Mano izquierda sujetando el hombro derecho.",
+          "para": "Libera la coraza de los hombros y el peso de las responsabilidades, y mejora la capacidad pulmonar.",
+          "laminas": [
+            {
+              "src": "img/autopolaridad/p04.svg",
+              "alt": "Posición 4: Cruza los brazos sobre el pecho. Mano derecha sujetando el hombro izquierdo. Mano izquierda sujetando el hombro derecho."
+            }
+          ]
+        },
+        {
+          "triada": "aire",
+          "n": "5",
+          "titulo": "Riñones",
+          "manos": "Las dos manos en la espalda baja, sobre los riñones. Mano derecha en el lado derecho. Mano izquierda en el lado izquierdo.",
+          "para": "Combate la fatiga y desactiva las alarmas del estrés.",
+          "laminas": [
+            {
+              "src": "img/autopolaridad/p05.svg",
+              "alt": "Posición 5: Las dos manos en la espalda baja, sobre los riñones. Mano derecha en el lado derecho. Mano izquierda en el lado izquierdo."
+            }
+          ]
+        },
+        {
+          "triada": "aire",
+          "n": "6",
+          "titulo": "Tobillo y dedos del pie",
+          "manos": "Pie derecho sobre la rodilla izquierda: mano derecha sujetando el tobillo y mano izquierda sujetando los dedos del pie. Después, con el pie izquierdo sobre la rodilla derecha: mano izquierda en el tobillo y mano derecha en los dedos.",
+          "para": "Descarga el exceso de pensamiento y aporta flexibilidad.",
+          "laminas": [
+            {
+              "src": "img/autopolaridad/p06.svg",
+              "alt": "Pie derecho sobre la rodilla izquierda: mano derecha en el tobillo, mano izquierda en los dedos"
+            },
+            {
+              "src": "img/autopolaridad/p06b.svg",
+              "alt": "Pie izquierdo sobre la rodilla derecha: mano izquierda en el tobillo, mano derecha en los dedos"
+            }
+          ]
+        },
+        {
+          "triada": "agua",
+          "n": "7",
+          "titulo": "Pecho y espalda alta",
+          "manos": "Mano derecha en el centro del pecho, sobre el esternón. Mano izquierda en la espalda alta, a la misma altura, entre los omóplatos, hasta donde llegue.",
+          "para": "Nutre las emociones y favorece la coherencia entre el cerebro y el corazón.",
+          "laminas": [
+            {
+              "src": "img/autopolaridad/p07.svg",
+              "alt": "Posición 7: Mano derecha en el centro del pecho, sobre el esternón. Mano izquierda en la espalda alta, a la misma altura, entre los omóplatos, hasta donde llegue."
+            }
+          ]
+        },
+        {
+          "triada": "agua",
+          "n": "8",
+          "titulo": "Bajo vientre y sacro",
+          "manos": "Mano derecha sobre el bajo vientre, justo encima del pubis. Mano izquierda por detrás, sobre el hueso sacro.",
+          "para": "Ayuda a soltar las memorias que el cuerpo guarda en la pelvis.",
+          "laminas": [
+            {
+              "src": "img/autopolaridad/p08.svg",
+              "alt": "Posición 8: Mano derecha sobre el bajo vientre, justo encima del pubis. Mano izquierda por detrás, sobre el hueso sacro."
+            }
+          ]
+        },
+        {
+          "triada": "agua",
+          "n": "9",
+          "titulo": "Talón y planta del pie",
+          "manos": "Pie derecho sobre la rodilla izquierda: mano derecha envolviendo el talón y el tobillo, y mano izquierda abrazando la planta y los dedos. Después, con el pie izquierdo: mano izquierda en el talón y mano derecha en la planta.",
+          "para": "Favorece un enraizamiento profundo, relaja el sistema nervioso y ayuda a dormir.",
+          "laminas": [
+            {
+              "src": "img/autopolaridad/p09.svg",
+              "alt": "Pie derecho: mano derecha en el talón, mano izquierda en la planta"
+            },
+            {
+              "src": "img/autopolaridad/p09b.svg",
+              "alt": "Pie izquierdo: mano izquierda en el talón, mano derecha en la planta"
+            }
+          ]
+        },
+        {
+          "triada": "tierra",
+          "n": "10",
+          "titulo": "Nuca y bajo vientre",
+          "manos": "Mano derecha rodeando la parte de atrás del cuello, en la base del cráneo. Mano izquierda sobre el bajo vientre.",
+          "para": "Libera la tensión del cuello por el uso de pantallas y abre la expresión de tu propia verdad.",
+          "laminas": [
+            {
+              "src": "img/autopolaridad/p10.svg",
+              "alt": "Posición 10: Mano derecha rodeando la parte de atrás del cuello, en la base del cráneo. Mano izquierda sobre el bajo vientre."
+            }
+          ]
+        },
+        {
+          "triada": "tierra",
+          "n": "11",
+          "titulo": "Vientre",
+          "manos": "Mano derecha en la parte baja del vientre, en el lado derecho. Mano izquierda en la parte alta del vientre, en el lado izquierdo, justo debajo de las costillas.",
+          "para": "Equilibra el eje intestino-cerebro, la microbiota y las defensas.",
+          "laminas": [
+            {
+              "src": "img/autopolaridad/p11.svg",
+              "alt": "Posición 11: Mano derecha en la parte baja del vientre, en el lado derecho. Mano izquierda en la parte alta del vientre, en el lado izquierdo, justo debajo de las costillas."
+            }
+          ]
+        },
+        {
+          "triada": "tierra",
+          "n": "12",
+          "titulo": "Rodilla",
+          "manos": "Mano derecha sobre la rótula de la rodilla derecha. Mano izquierda rodeando esa rodilla por detrás, en la parte posterior de la rodilla, en la fosa poplítea.",
+          "para": "Da soporte al esqueleto, desinflama la rodilla y ancla la firmeza ante la vida.",
+          "laminas": [
+            {
+              "src": "img/autopolaridad/p12.svg",
+              "alt": "Posición 12: Mano derecha sobre la rótula de la rodilla derecha. Mano izquierda rodeando esa rodilla por detrás, en la parte posterior de la rodilla, en la fosa poplítea."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wayne-cook",
+      "titulo": "Postura de Wayne Cook",
+      "subtitulo": "Cruzar piernas y manos para calmarte",
+      "sesion": 8,
+      "tipo": "guiada",
+      "minutos": 4,
+      "requisitos": [
+        "sentado"
+      ],
+      "estados": {
+        "ansiedad": 1,
+        "bucle": 1,
+        "dormir": 2,
+        "confianza": 2
+      },
+      "para_que": "Calmar el sistema nervioso, aclarar la mente y preparar el descanso, cruzando piernas y manos mientras respiras hondo.",
+      "beneficios": [
+        [
+          "Calma el sistema nervioso. ",
+          "Ayuda a frenar los pensamientos acelerados, la agitación y la sensación de agobio en momentos de tensión."
+        ],
+        [
+          "Mejora el enfoque mental. ",
+          "Favorece la claridad mental y la concentración antes de estudiar, hablar en público o tomar decisiones."
+        ],
+        [
+          "Favorece el descanso. ",
+          "Practicarla antes de dormir ayuda a desconectar del día y facilita el sueño."
+        ]
+      ],
+      "cuando": "En momentos de tensión o con pensamientos acelerados, antes de estudiar, hablar en público o tomar una decisión, y antes de dormir.",
+      "pasos": [
+        "Cruza las piernas. Siéntate cómodo en una silla y coloca el pie izquierdo sobre la rodilla derecha.",
+        "Sujeta el pie. Agarra el tobillo izquierdo con la mano derecha y coloca la mano izquierda bajo la planta del pie izquierdo.",
+        "Respira profundamente. Mantén la espalda recta, cierra los ojos y haz de 3 a 5 respiraciones profundas. Inspira por la nariz con la punta de la lengua en el paladar, y suelta el aire por la boca relajando la lengua.",
+        "Cambia de lado. Descruza las piernas y repite lo mismo con el pie derecho sobre la rodilla izquierda: la mano izquierda en el tobillo derecho y la mano derecha en la planta del pie derecho.",
+        "Cierra el ejercicio (anclaje). Descruza las piernas y apoya los dos pies planos en el suelo. Une las yemas de los dedos de las dos manos formando una pirámide delante del pecho, o con los pulgares en la frente, y haz 3 respiraciones profundas más."
+      ],
+      "ilustraciones": [
+        {
+          "src": "img/wayne-cook/w1.svg",
+          "ancho": 340,
+          "alto": 420,
+          "pie": "Pie izquierdo sobre la rodilla derecha: la mano derecha agarra el tobillo y la izquierda va bajo la planta. Después, lo mismo con el otro pie."
+        },
+        {
+          "src": "img/wayne-cook/w2.svg",
+          "ancho": 340,
+          "alto": 420,
+          "pie": "Anclaje: se tocan solo las yemas de los dedos, formando una pirámide delante del pecho."
+        }
+      ],
+      "variante": {
+        "titulo": "Variante de pie o sentado",
+        "intro": "Si no puedes sentarte o quieres una versión más discreta:",
+        "pasos": [
+          "Cruza los tobillos. De pie o sentado, cruza el tobillo izquierdo por encima del derecho.",
+          "Cruza los brazos. Estira los brazos hacia delante con las palmas hacia fuera y los pulgares hacia abajo. Cruza la muñeca derecha por encima de la izquierda, entrelaza los dedos y gira las manos hacia dentro hasta dejarlas descansando sobre el centro del pecho.",
+          "Respira. Mantén la posición entre 2 y 5 minutos, con respiraciones lentas y la lengua en el paladar al inspirar."
+        ],
+        "ilustracion": {
+          "src": "img/wayne-cook/w3.svg",
+          "ancho": 620,
+          "alto": 420,
+          "pie": "Primero, los brazos delante con la muñeca derecha encima. Después, las manos entrelazadas sobre el pecho, con los tobillos cruzados."
+        }
+      },
+      "contexto": "Es la variante clásica que popularizó Donna Eden dentro de la medicina energética y el Brain Gym.",
+      "audio": "wayne-cook"
+    },
+    {
       "id": "respiracion-478",
       "titulo": "Respiración 4-7-8",
       "subtitulo": "Al momento",
@@ -598,7 +925,7 @@
           "ul": [
             [
               "En casa: ",
-              "si lo pones a 20\u00a0°C y la habitación sube a 28\u00a0°C, el aire salta para devolverla a 20\u00a0°C."
+              "si lo pones a 20 °C y la habitación sube a 28 °C, el aire salta para devolverla a 20 °C."
             ],
             [
               "En tu autoimagen: ",
@@ -678,7 +1005,7 @@
           "ol": [
             [
               "No existe el fracaso, solo la retroalimentación. ",
-              "Un error es información sobre qué método no funciona, como un avión que pasa el 90\u00a0% del vuelo corrigiendo desviaciones. Thomas Watson, fundador de IBM: «Si quieres duplicar tu tasa de éxito, tienes que estar dispuesto a duplicar tu tasa de fracaso»."
+              "Un error es información sobre qué método no funciona, como un avión que pasa el 90 % del vuelo corrigiendo desviaciones. Thomas Watson, fundador de IBM: «Si quieres duplicar tu tasa de éxito, tienes que estar dispuesto a duplicar tu tasa de fracaso»."
             ],
             [
               "Ya tienes todos los recursos que necesitas. ",

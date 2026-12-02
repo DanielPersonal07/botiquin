@@ -1,0 +1,43 @@
+{
+  "archivo": "wayne-cook.mp3",
+  "version": "aa23f2fad9",
+  "ritmo": "normal",
+  "duracion": 250.18,
+  "marcas": [
+    {
+      "id": "0",
+      "titulo": "Preparación",
+      "inicio": 1.0
+    },
+    {
+      "id": "1",
+      "titulo": "Pie izquierdo",
+      "inicio": 12.48
+    },
+    {
+      "id": "2",
+      "titulo": "Pie derecho",
+      "inicio": 97.85
+    },
+    {
+      "id": "3",
+      "titulo": "Cierre · anclaje",
+      "inicio": 183.03
+    },
+    {
+      "id": "final",
+      "titulo": "Final",
+      "inicio": 240.65
+    }
+  ],
+  "personal": {
+    "saludo": "wayne-cook-saludo.mp3",
+    "salto": 0.6,
+    "final": {
+      "archivo": "wayne-cook-final.mp3",
+      "desde": 239.85,
+      "duracion": 11.82
+    }
+  },
+  "eventos": []
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 420" role="img" aria-label="Posición 7: Pecho y espalda alta"><title>Posición 7: Pecho y espalda alta</title><style>
+.piel{fill:#fbd9e6;stroke:#c2306f;stroke-width:3;stroke-linejoin:round}
+.o{stroke:#c2306f;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.f{stroke:#fbd9e6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.t{font:600 13px system-ui,-apple-system,sans-serif;fill:#8a2050;text-anchor:middle}
+.l{font:700 12px system-ui,-apple-system,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.s{font:500 11px system-ui,-apple-system,sans-serif;fill:#8a2050;text-anchor:middle;opacity:.75}
+</style>
+<g transform="translate(0 0)">
+<ellipse cx="120" cy="215" rx="104" ry="200" fill="#fbe7ee"/>
+<path class="o" stroke-width="30" d="M104 236 L101 320 L99 384"/>
+<path class="f" stroke-width="24" d="M104 236 L101 320 L99 384"/>
+<path class="o" stroke-width="30" d="M136 236 L139 320 L141 384"/>
+<path class="f" stroke-width="24" d="M136 236 L139 320 L141 384"/>
+<ellipse class="piel" cx="97" cy="392" rx="15" ry="7"/>
+<ellipse class="piel" cx="143" cy="392" rx="15" ry="7"/>
+<path class="piel" d="M76 102 Q120 88 164 102 L157 198 Q155 222 151 244 L89 244 Q85 222 83 198 Z"/>
+<path class="piel" d="M110 72 h20 v22 h-20z"/>
+<circle class="piel" cx="120" cy="50" r="27"/>
+<path d="M110 58 q10 6 20 0" stroke="#c2306f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M106 46 h7 M127 46 h7" stroke="#c2306f" stroke-width="2.2" stroke-linecap="round"/>
+<text class="s" x="80" y="412">Dcha.</text>
+<text class="s" x="160" y="412">Izda.</text>
+<text class="t" x="120" y="16">Delante</text>
+</g>
+<g transform="translate(250 0)">
+<ellipse cx="120" cy="215" rx="104" ry="200" fill="#fbe7ee"/>
+<path class="o" stroke-width="30" d="M104 236 L101 320 L99 384"/>
+<path class="f" stroke-width="24" d="M104 236 L101 320 L99 384"/>
+<path class="o" stroke-width="30" d="M136 236 L139 320 L141 384"/>
+<path class="f" stroke-width="24" d="M136 236 L139 320 L141 384"/>
+<ellipse class="piel" cx="97" cy="392" rx="15" ry="7"/>
+<ellipse class="piel" cx="143" cy="392" rx="15" ry="7"/>
+<path class="piel" d="M76 102 Q120 88 164 102 L157 198 Q155 222 151 244 L89 244 Q85 222 83 198 Z"/>
+<path class="piel" d="M110 72 h20 v22 h-20z"/>
+<circle class="piel" cx="120" cy="50" r="27"/>
+<path d="M94 44 Q120 14 146 44 Q148 58 140 66 Q120 72 100 66 Q92 58 94 44 Z" fill="#c2306f" opacity=".35"/>
+<path d="M120 104 V236" stroke="#c2306f" stroke-width="2" stroke-dasharray="3 5" opacity=".45"/>
+<text class="s" x="80" y="412">Izda.</text>
+<text class="s" x="160" y="412">Dcha.</text>
+<text class="t" x="120" y="16">Detrás</text>
+</g>
+<g transform="translate(120 128) rotate(-70) scale(1.4)"><g fill="#c2306f" stroke="#fff" stroke-width="1.6"><rect x="-10.5" y="-25" width="5" height="16" rx="2.5"/><rect x="-5" y="-28" width="5" height="19" rx="2.5"/><rect x="0.5" y="-27" width="5" height="18" rx="2.5"/><rect x="6" y="-23" width="4.8" height="14" rx="2.4"/><ellipse cx="-13" cy="2" rx="4" ry="8" transform="rotate(25 -13 2)"/><rect x="-11" y="-13" width="22" height="24" rx="9"/></g><text class="l" x="0" y="0" transform="rotate(70)">D</text></g>
+<g transform="translate(370 130) rotate(0) scale(1.4)"><g fill="#6f52b8" stroke="#fff" stroke-width="1.6"><rect x="-10.5" y="-25" width="5" height="16" rx="2.5"/><rect x="-5" y="-28" width="5" height="19" rx="2.5"/><rect x="0.5" y="-27" width="5" height="18" rx="2.5"/><rect x="6" y="-23" width="4.8" height="14" rx="2.4"/><ellipse cx="13" cy="2" rx="4" ry="8" transform="rotate(-25 13 2)"/><rect x="-11" y="-13" width="22" height="24" rx="9"/></g><text class="l" x="0" y="0" transform="rotate(0)">I</text></g></svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 420" role="img" aria-label="Sentado, con el pie izquierdo sobre la rodilla derecha: la mano derecha agarra el tobillo y la izquierda va bajo la planta"><title>Sentado, con el pie izquierdo sobre la rodilla derecha: la mano derecha agarra el tobillo y la izquierda va bajo la planta</title><style>
+.piel{fill:#fbd9e6;stroke:#c2306f;stroke-width:3;stroke-linejoin:round}
+.o{stroke:#c2306f;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.f{stroke:#fbd9e6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.t{font:600 13px system-ui,-apple-system,sans-serif;fill:#8a2050;text-anchor:middle}
+.l{font:700 12px system-ui,-apple-system,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.s{font:500 11px system-ui,-apple-system,sans-serif;fill:#8a2050;text-anchor:middle;opacity:.75}
+</style>
+<ellipse cx="170" cy="215" rx="160" ry="196" fill="#fbe7ee"/>
+<path d="M78 262 H262 M92 262 V392 M248 262 V392" stroke="#c2306f" stroke-width="5" stroke-linecap="round" opacity=".35" fill="none"/>
+<path class="o" stroke-width="30" d="M150 246 L140 266 L140 372"/><path class="f" stroke-width="24" d="M150 246 L140 266 L140 372"/>
+<ellipse class="piel" cx="132" cy="382" rx="17" ry="8"/>
+<path class="o" stroke-width="30" d="M190 246 L262 272 L146 258"/><path class="f" stroke-width="24" d="M190 246 L262 272 L146 258"/>
+<path class="piel" d="M150 246 Q120 240 92 246 Q80 252 88 262 Q118 272 150 270 Z"/>
+<path class="piel" d="M124 110 Q170 96 216 110 L210 200 Q208 226 204 250 L136 250 Q132 226 130 200 Z"/>
+<path class="piel" d="M160 82 h20 v22 h-20z"/><circle class="piel" cx="170" cy="62" r="26"/><path d="M160 70 q10 6 20 0" stroke="#c2306f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M156 58 q4 3 8 0 M176 58 q4 3 8 0" stroke="#c2306f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path class="o" stroke-width="24" d="M128 118 L112 196 L146 246"/><path class="f" stroke-width="18" d="M128 118 L112 196 L146 246"/>
+<path class="o" stroke-width="24" d="M212 118 L222 200 L104 270"/><path class="f" stroke-width="18" d="M212 118 L222 200 L104 270"/>
+<g transform="translate(150 250) rotate(-20) scale(1.3)"><g fill="#c2306f" stroke="#fff" stroke-width="1.6"><rect x="-10.5" y="-25" width="5" height="16" rx="2.5"/><rect x="-5" y="-28" width="5" height="19" rx="2.5"/><rect x="0.5" y="-27" width="5" height="18" rx="2.5"/><rect x="6" y="-23" width="4.8" height="14" rx="2.4"/><ellipse cx="-13" cy="2" rx="4" ry="8" transform="rotate(25 -13 2)"/><rect x="-11" y="-13" width="22" height="24" rx="9"/></g><text class="l" x="0" y="0" transform="rotate(20)">D</text></g>
+<g transform="translate(98 274) rotate(-110) scale(1.3)"><g fill="#6f52b8" stroke="#fff" stroke-width="1.6"><rect x="-10.5" y="-25" width="5" height="16" rx="2.5"/><rect x="-5" y="-28" width="5" height="19" rx="2.5"/><rect x="0.5" y="-27" width="5" height="18" rx="2.5"/><rect x="6" y="-23" width="4.8" height="14" rx="2.4"/><ellipse cx="13" cy="2" rx="4" ry="8" transform="rotate(-25 13 2)"/><rect x="-11" y="-13" width="22" height="24" rx="9"/></g><text class="l" x="0" y="0" transform="rotate(110)">I</text></g>
+<text class="s" x="140" y="412">Dcha.</text><text class="s" x="210" y="412">Izda.</text></svg>

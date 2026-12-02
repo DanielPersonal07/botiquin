@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 420" role="img" aria-label="Variante: tobillos cruzados; brazos delante con la muñeca derecha sobre la izquierda, y después manos entrelazadas sobre el pecho"><title>Variante: tobillos cruzados; brazos delante con la muñeca derecha sobre la izquierda, y después manos entrelazadas sobre el pecho</title><style>
+.piel{fill:#fbd9e6;stroke:#c2306f;stroke-width:3;stroke-linejoin:round}
+.o{stroke:#c2306f;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.f{stroke:#fbd9e6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.t{font:600 13px system-ui,-apple-system,sans-serif;fill:#8a2050;text-anchor:middle}
+.l{font:700 12px system-ui,-apple-system,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.s{font:500 11px system-ui,-apple-system,sans-serif;fill:#8a2050;text-anchor:middle;opacity:.75}
+</style>
+<ellipse cx="150" cy="215" rx="138" ry="196" fill="#fbe7ee"/>
+<ellipse cx="470" cy="215" rx="138" ry="196" fill="#fbe7ee"/>
+<text class="t" x="150" y="22" style="font-size:20px">1 · Brazos delante</text>
+<text class="t" x="470" y="22" style="font-size:20px">2 · Manos al pecho</text>
+<g transform="translate(0 0)">
+<path class="o" stroke-width="30" d="M134 244 L140 320 L160 380"/><path class="f" stroke-width="24" d="M134 244 L140 320 L160 380"/>
+<ellipse class="piel" cx="168" cy="390" rx="16" ry="7"/>
+<path class="o" stroke-width="30" d="M166 244 L160 320 L140 380"/><path class="f" stroke-width="24" d="M166 244 L160 320 L140 380"/>
+<ellipse class="piel" cx="132" cy="390" rx="16" ry="7"/>
+<path class="piel" d="M106 104 Q150 90 194 104 L187 200 Q185 224 181 248 L119 248 Q115 224 113 200 Z"/>
+<path class="piel" d="M140 76 h20 v22 h-20z"/><circle class="piel" cx="150" cy="56" r="26"/><path d="M140 64 q10 6 20 0" stroke="#c2306f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M136 52 q4 3 8 0 M156 52 q4 3 8 0" stroke="#c2306f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path class="o" stroke-width="24" d="M110 112 L124 148 L156 158"/><path class="f" stroke-width="18" d="M110 112 L124 148 L156 158"/>
+<path class="o" stroke-width="24" d="M190 112 L176 148 L144 158"/><path class="f" stroke-width="18" d="M190 112 L176 148 L144 158"/>
+<g transform="translate(140 156) rotate(200) scale(1.3)"><g fill="#6f52b8" stroke="#fff" stroke-width="1.6"><rect x="-10.5" y="-25" width="5" height="16" rx="2.5"/><rect x="-5" y="-28" width="5" height="19" rx="2.5"/><rect x="0.5" y="-27" width="5" height="18" rx="2.5"/><rect x="6" y="-23" width="4.8" height="14" rx="2.4"/><ellipse cx="13" cy="2" rx="4" ry="8" transform="rotate(-25 13 2)"/><rect x="-11" y="-13" width="22" height="24" rx="9"/></g><text class="l" x="0" y="0" transform="rotate(-200)">I</text></g>
+<g transform="translate(160 156) rotate(160) scale(1.3)"><g fill="#c2306f" stroke="#fff" stroke-width="1.6"><rect x="-10.5" y="-25" width="5" height="16" rx="2.5"/><rect x="-5" y="-28" width="5" height="19" rx="2.5"/><rect x="0.5" y="-27" width="5" height="18" rx="2.5"/><rect x="6" y="-23" width="4.8" height="14" rx="2.4"/><ellipse cx="-13" cy="2" rx="4" ry="8" transform="rotate(25 -13 2)"/><rect x="-11" y="-13" width="22" height="24" rx="9"/></g><text class="l" x="0" y="0" transform="rotate(-160)">D</text></g>
+<text class="s" x="150" y="214" style="font-size:16px">palmas hacia fuera,</text><text class="s" x="150" y="234" style="font-size:16px">pulgares hacia abajo</text>
+<text class="s" x="125" y="412">Dcha.</text><text class="s" x="175" y="412">Izda.</text>
+</g>
+<g transform="translate(320 0)">
+<path class="o" stroke-width="30" d="M134 244 L140 320 L160 380"/><path class="f" stroke-width="24" d="M134 244 L140 320 L160 380"/>
+<ellipse class="piel" cx="168" cy="390" rx="16" ry="7"/>
+<path class="o" stroke-width="30" d="M166 244 L160 320 L140 380"/><path class="f" stroke-width="24" d="M166 244 L160 320 L140 380"/>
+<ellipse class="piel" cx="132" cy="390" rx="16" ry="7"/>
+<path class="piel" d="M106 104 Q150 90 194 104 L187 200 Q185 224 181 248 L119 248 Q115 224 113 200 Z"/>
+<path class="piel" d="M140 76 h20 v22 h-20z"/><circle class="piel" cx="150" cy="56" r="26"/><path d="M140 64 q10 6 20 0" stroke="#c2306f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M136 52 q4 3 8 0 M156 52 q4 3 8 0" stroke="#c2306f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path class="o" stroke-width="24" d="M110 112 L96 190 L140 160"/><path class="f" stroke-width="18" d="M110 112 L96 190 L140 160"/>
+<path class="o" stroke-width="24" d="M190 112 L204 190 L160 160"/><path class="f" stroke-width="18" d="M190 112 L204 190 L160 160"/>
+<g transform="translate(150 150)"><rect x="-24" y="-16" width="48" height="32" rx="14" fill="#c2306f" stroke="#fff" stroke-width="1.6"/><path d="M-16 -14 V14 M-6 -15 V15 M4 -15 V15 M14 -14 V14" stroke="#6f52b8" stroke-width="4" stroke-linecap="round"/></g>
+<text class="s" x="125" y="412">Dcha.</text><text class="s" x="175" y="412">Izda.</text>
+</g>
+<path d="M282 200 h36 m-10 -8 l10 8 l-10 8" stroke="#c2306f" stroke-width="3" fill="none" stroke-linecap="round"/></svg>

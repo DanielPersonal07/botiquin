@@ -1,0 +1,98 @@
+{
+  "archivo": "codigo-autopolaridad-pausado.mp3",
+  "version": "e2c1dcaf17",
+  "ritmo": "pausado",
+  "duracion": 1051.99,
+  "marcas": [
+    {
+      "id": "0",
+      "titulo": "Preparación",
+      "inicio": 1.0
+    },
+    {
+      "id": "fuego",
+      "titulo": "Tríada de fuego · posición 1 · frente y nuca",
+      "inicio": 29.93
+    },
+    {
+      "id": "p2",
+      "titulo": "Posición 2 · pecho y zona lumbar",
+      "inicio": 106.49
+    },
+    {
+      "id": "p3",
+      "titulo": "Posición 3 · nuca y muslo",
+      "inicio": 173.39
+    },
+    {
+      "id": "aire",
+      "titulo": "Tríada de aire · posición 4 · hombros",
+      "inicio": 250.73
+    },
+    {
+      "id": "p5",
+      "titulo": "Posición 5 · riñones",
+      "inicio": 320.86
+    },
+    {
+      "id": "p6",
+      "titulo": "Posición 6 · pie derecho",
+      "inicio": 389.4
+    },
+    {
+      "id": "p6b",
+      "titulo": "Posición 6 · pie izquierdo",
+      "inicio": 453.39
+    },
+    {
+      "id": "agua",
+      "titulo": "Tríada de agua · posición 7 · pecho y espalda alta",
+      "inicio": 533.47
+    },
+    {
+      "id": "p8",
+      "titulo": "Posición 8 · bajo vientre y sacro",
+      "inicio": 608.4
+    },
+    {
+      "id": "p9",
+      "titulo": "Posición 9 · pie derecho",
+      "inicio": 672.0
+    },
+    {
+      "id": "p9b",
+      "titulo": "Posición 9 · pie izquierdo",
+      "inicio": 738.4
+    },
+    {
+      "id": "tierra",
+      "titulo": "Tríada de tierra · posición 10 · nuca y bajo vientre",
+      "inicio": 819.82
+    },
+    {
+      "id": "p11",
+      "titulo": "Posición 11 · vientre",
+      "inicio": 889.24
+    },
+    {
+      "id": "p12",
+      "titulo": "Posición 12 · rodilla",
+      "inicio": 955.71
+    },
+    {
+      "id": "final",
+      "titulo": "Final",
+      "inicio": 1036.63
+    }
+  ],
+  "personal": {
+    "saludo": "codigo-autopolaridad-pausado-saludo.mp3",
+    "salto": 0.6,
+    "final": {
+      "archivo": "codigo-autopolaridad-pausado-final.mp3",
+      "desde": 1035.829,
+      "duracion": 18.04
+    }
+  },
+  "eventos": []
+}

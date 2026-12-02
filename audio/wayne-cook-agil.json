@@ -1,0 +1,43 @@
+{
+  "archivo": "wayne-cook-agil.mp3",
+  "version": "bffb22c159",
+  "ritmo": "agil",
+  "duracion": 216.58,
+  "marcas": [
+    {
+      "id": "0",
+      "titulo": "Preparación",
+      "inicio": 1.0
+    },
+    {
+      "id": "1",
+      "titulo": "Pie izquierdo",
+      "inicio": 11.48
+    },
+    {
+      "id": "2",
+      "titulo": "Pie derecho",
+      "inicio": 84.65
+    },
+    {
+      "id": "3",
+      "titulo": "Cierre · anclaje",
+      "inicio": 158.03
+    },
+    {
+      "id": "final",
+      "titulo": "Final",
+      "inicio": 208.05
+    }
+  ],
+  "personal": {
+    "saludo": "wayne-cook-agil-saludo.mp3",
+    "salto": 0.6,
+    "final": {
+      "archivo": "wayne-cook-agil-final.mp3",
+      "desde": 207.25,
+      "duracion": 10.82
+    }
+  },
+  "eventos": []
+}

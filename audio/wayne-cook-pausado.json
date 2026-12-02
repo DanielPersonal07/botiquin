@@ -1,0 +1,43 @@
+{
+  "archivo": "wayne-cook-pausado.mp3",
+  "version": "2f8768a830",
+  "ritmo": "pausado",
+  "duracion": 300.58,
+  "marcas": [
+    {
+      "id": "0",
+      "titulo": "Preparación",
+      "inicio": 1.0
+    },
+    {
+      "id": "1",
+      "titulo": "Pie izquierdo",
+      "inicio": 13.98
+    },
+    {
+      "id": "2",
+      "titulo": "Pie derecho",
+      "inicio": 117.65
+    },
+    {
+      "id": "3",
+      "titulo": "Cierre · anclaje",
+      "inicio": 220.53
+    },
+    {
+      "id": "final",
+      "titulo": "Final",
+      "inicio": 289.55
+    }
+  ],
+  "personal": {
+    "saludo": "wayne-cook-pausado-saludo.mp3",
+    "salto": 0.6,
+    "final": {
+      "archivo": "wayne-cook-pausado-final.mp3",
+      "desde": 288.75,
+      "duracion": 13.32
+    }
+  },
+  "eventos": []
+}

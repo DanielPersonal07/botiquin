@@ -390,3 +390,26 @@ ol.puntos li::before { content: counter(punto) ". "; color: var(--fucsia); font-
 .lectura p { margin: 0 0 12px; }
 .lectura ul, .lectura ol { padding-left: 22px; margin: 0 0 14px; }
 .lectura li { margin-bottom: 9px; }
+
+/* Sesión 8: tríadas, láminas y variantes */
+.bloque .ilustracion + .ilustracion, ol.pasos + .ilustracion { margin-top: 12px; }
+ul.beneficios { padding-left: 20px; margin: 10px 0 0; }
+ul.beneficios li { margin-bottom: 6px; }
+.opciones { display: flex; flex-direction: column; gap: 8px; }
+.opciones button { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 11px 14px; color: var(--text); font: inherit; display: flex; flex-direction: column; gap: 3px; }
+.opciones button b { font-size: 16px; font-weight: 600; }
+.opciones button > span { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.opciones button[aria-checked="true"] { border-color: var(--fucsia); box-shadow: 0 0 0 1px var(--fucsia); }
+.opciones button[aria-checked="true"] b { color: var(--fucsia); }
+.nota-laminas { font-size: 14px; color: var(--muted); }
+.mano-d, .mano-i { display: inline-block; min-width: 1.5em; text-align: center; border-radius: 6px; color: #fff; font-size: 13px; padding: 0 3px; }
+.mano-d { background: #c2306f; }
+.mano-i { background: #6f52b8; }
+.triada-titulo { margin: 22px 0 8px; font-size: 17px; }
+.triada-titulo span { font-weight: 400; color: var(--muted); font-size: 15px; }
+ol.posiciones { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ol.posiciones li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+ol.posiciones h4 { margin: 0 0 4px; font-size: 16px; color: var(--fucsia); }
+ol.posiciones p { margin: 0 0 6px; }
+ol.posiciones p.para { font-size: 14px; color: var(--muted); }
+ol.posiciones .lamina { display: block; width: 100%; height: auto; margin-top: 6px; border-radius: 12px; }

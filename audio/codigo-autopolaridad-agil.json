@@ -1,0 +1,98 @@
+{
+  "archivo": "codigo-autopolaridad-agil.mp3",
+  "version": "cbeabb0f9a",
+  "ritmo": "agil",
+  "duracion": 750.99,
+  "marcas": [
+    {
+      "id": "0",
+      "titulo": "Preparación",
+      "inicio": 1.0
+    },
+    {
+      "id": "fuego",
+      "titulo": "Tríada de fuego · posición 1 · frente y nuca",
+      "inicio": 24.93
+    },
+    {
+      "id": "p2",
+      "titulo": "Posición 2 · pecho y zona lumbar",
+      "inicio": 80.49
+    },
+    {
+      "id": "p3",
+      "titulo": "Posición 3 · nuca y muslo",
+      "inicio": 127.39
+    },
+    {
+      "id": "aire",
+      "titulo": "Tríada de aire · posición 4 · hombros",
+      "inicio": 182.73
+    },
+    {
+      "id": "p5",
+      "titulo": "Posición 5 · riñones",
+      "inicio": 231.86
+    },
+    {
+      "id": "p6",
+      "titulo": "Posición 6 · pie derecho",
+      "inicio": 280.4
+    },
+    {
+      "id": "p6b",
+      "titulo": "Posición 6 · pie izquierdo",
+      "inicio": 324.39
+    },
+    {
+      "id": "agua",
+      "titulo": "Tríada de agua · posición 7 · pecho y espalda alta",
+      "inicio": 382.47
+    },
+    {
+      "id": "p8",
+      "titulo": "Posición 8 · bajo vientre y sacro",
+      "inicio": 436.4
+    },
+    {
+      "id": "p9",
+      "titulo": "Posición 9 · pie derecho",
+      "inicio": 480.0
+    },
+    {
+      "id": "p9b",
+      "titulo": "Posición 9 · pie izquierdo",
+      "inicio": 526.4
+    },
+    {
+      "id": "tierra",
+      "titulo": "Tríada de tierra · posición 10 · nuca y bajo vientre",
+      "inicio": 585.82
+    },
+    {
+      "id": "p11",
+      "titulo": "Posición 11 · vientre",
+      "inicio": 634.24
+    },
+    {
+      "id": "p12",
+      "titulo": "Posición 12 · rodilla",
+      "inicio": 680.71
+    },
+    {
+      "id": "final",
+      "titulo": "Final",
+      "inicio": 739.63
+    }
+  ],
+  "personal": {
+    "saludo": "codigo-autopolaridad-agil-saludo.mp3",
+    "salto": 0.6,
+    "final": {
+      "archivo": "codigo-autopolaridad-agil-final.mp3",
+      "desde": 738.829,
+      "duracion": 14.04
+    }
+  },
+  "eventos": []
+}

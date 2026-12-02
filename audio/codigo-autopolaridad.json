@@ -1,0 +1,98 @@
+{
+  "archivo": "codigo-autopolaridad.mp3",
+  "version": "fec67b8dcc",
+  "ritmo": "normal",
+  "duracion": 871.39,
+  "marcas": [
+    {
+      "id": "0",
+      "titulo": "Preparación",
+      "inicio": 1.0
+    },
+    {
+      "id": "fuego",
+      "titulo": "Tríada de fuego · posición 1 · frente y nuca",
+      "inicio": 26.93
+    },
+    {
+      "id": "p2",
+      "titulo": "Posición 2 · pecho y zona lumbar",
+      "inicio": 90.89
+    },
+    {
+      "id": "p3",
+      "titulo": "Posición 3 · nuca y muslo",
+      "inicio": 145.79
+    },
+    {
+      "id": "aire",
+      "titulo": "Tríada de aire · posición 4 · hombros",
+      "inicio": 209.93
+    },
+    {
+      "id": "p5",
+      "titulo": "Posición 5 · riñones",
+      "inicio": 267.46
+    },
+    {
+      "id": "p6",
+      "titulo": "Posición 6 · pie derecho",
+      "inicio": 324.0
+    },
+    {
+      "id": "p6b",
+      "titulo": "Posición 6 · pie izquierdo",
+      "inicio": 375.99
+    },
+    {
+      "id": "agua",
+      "titulo": "Tríada de agua · posición 7 · pecho y espalda alta",
+      "inicio": 442.87
+    },
+    {
+      "id": "p8",
+      "titulo": "Posición 8 · bajo vientre y sacro",
+      "inicio": 505.2
+    },
+    {
+      "id": "p9",
+      "titulo": "Posición 9 · pie derecho",
+      "inicio": 556.8
+    },
+    {
+      "id": "p9b",
+      "titulo": "Posición 9 · pie izquierdo",
+      "inicio": 611.2
+    },
+    {
+      "id": "tierra",
+      "titulo": "Tríada de tierra · posición 10 · nuca y bajo vientre",
+      "inicio": 679.42
+    },
+    {
+      "id": "p11",
+      "titulo": "Posición 11 · vientre",
+      "inicio": 736.24
+    },
+    {
+      "id": "p12",
+      "titulo": "Posición 12 · rodilla",
+      "inicio": 790.71
+    },
+    {
+      "id": "final",
+      "titulo": "Final",
+      "inicio": 858.43
+    }
+  ],
+  "personal": {
+    "saludo": "codigo-autopolaridad-saludo.mp3",
+    "salto": 0.6,
+    "final": {
+      "archivo": "codigo-autopolaridad-final.mp3",
+      "desde": 857.629,
+      "duracion": 15.64
+    }
+  },
+  "eventos": []
+}

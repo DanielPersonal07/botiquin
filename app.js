@@ -41,12 +41,12 @@ function saludo() {
   return h < 6 ? 'Buenas noches' : h < 13 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches';
 }
 
-function tarjeta(e, extra = '') {
-  const tags = [`<span class="tag">${e.minutos} min</span>`, `<span class="tag">${TIPOS[e.tipo]}</span>`];
+function tarjeta(e, extra = '', t = null) {   // t: una tríada sola del ejercicio
+  const tags = [`<span class="tag">${t ? t.minutos : e.minutos} min</span>`, `<span class="tag">${TIPOS[e.tipo]}</span>`];
   if (e.audio) tags.push(`<span class="tag ok">${e.explicacion ? 'Con voz y explicación' : 'Con voz'}</span>`);
   else if (e.tipo === 'guiada') tags.push('<span class="tag">Audio pendiente</span>');
-  return `<button class="card" data-ir="#/ej/${e.id}">
-    <h3>${esc(e.titulo)}</h3><div class="sub">${esc(e.subtitulo || '')}</div>
+  return `<button class="card" data-ir="#/ej/${e.id}${t ? '/' + t.id : ''}">
+    <h3>${esc(e.titulo)}${t ? ` · ${t.icono} ${esc(t.nombre)}` : ''}</h3><div class="sub">${esc(t ? t.lema : e.subtitulo || '')}</div>
     <div class="meta">${tags.join('')}</div>${extra}</button>`;
 }
 
@@ -57,19 +57,23 @@ function enlazar(root = app) {
 // ---------- Recomendador ----------
 function recomendar() {
   if (!ui.estados.size) return [];
-  return CAT.ejercicios
-    .map(e => {
-      let puntos = 0; const porque = [];
-      for (const s of ui.estados) {
-        const w = e.estados[s];
-        if (w === 1) { puntos += 3; porque.push(s); } else if (w === 2) { puntos += 1; porque.push(s); }
-      }
-      return { e, puntos, porque };
-    })
-    .filter(r => r.puntos > 0)
-    .filter(r => r.e.minutos <= ui.tiempo)
+  const puntuar = (e, estados, t = null) => {
+    let puntos = 0; const porque = [];
+    for (const s of ui.estados) {
+      const w = estados[s];
+      if (w === 1) { puntos += 3; porque.push(s); } else if (w === 2) { puntos += 1; porque.push(s); }
+    }
+    return { e, t, puntos, porque, minutos: t ? t.minutos : e.minutos };
+  };
+  // los ejercicios con tríadas compiten también con cada tríada suelta; de cada ejercicio queda la mejor opción
+  const mejor = new Map();
+  CAT.ejercicios
+    .flatMap(e => [puntuar(e, e.estados), ...(e.triadas || []).map(t => puntuar(e, t.estados || {}, t))])
+    .filter(r => r.puntos > 0 && r.minutos <= ui.tiempo)
     .filter(r => ui.vozAlta || !r.e.requisitos.includes('voz_alta'))
-    .sort((a, b) => b.puntos - a.puntos || (!!b.e.audio - !!a.e.audio) || a.e.minutos - b.e.minutos)
+    .forEach(r => { const m = mejor.get(r.e.id); if (!m || r.puntos > m.puntos) mejor.set(r.e.id, r); });
+  return [...mejor.values()]
+    .sort((a, b) => b.puntos - a.puntos || (!!b.e.audio - !!a.e.audio) || a.minutos - b.minutos)
     .slice(0, 4);
 }
 
@@ -83,7 +87,8 @@ const CLAVES = {
   recuerdo: ['recuerdo', 'duelo', 'perdida', 'ruptura', 'separacion', 'divorcio', 'muerte', 'fallec', 'trauma', 'echo de menos', 'nostalgi', 'me dejo', 'lo dejamos', 'conflicto', 'discusion', 'pelea'],
   limites: ['opinion', 'critica', 'criticad', 'lo que dicen', 'lo que piensen', 'me afecta', 'limite', 'juzgad', 'me juzgan', 'presion', 'decir que no', 'manipul', 'invadid', 'me pisan'],
   confianza: ['confianza', 'insegur', 'no valgo', 'no soy capaz', 'no puedo con', 'merec', 'autoestima', 'inutil', 'fracas', 'dudo de mi', 'pequeno', 'incapaz', 'sabote', 'acomplejad', 'autoimagen', 'duda', 'dudo', 'indecis', 'no me atrevo', 'me da miedo dar el paso', 'hablar en publico', 'exponerme'],
-  disperso: ['dispers', 'desconect', 'despist', 'concentr', 'en las nubes', 'piloto automatico', 'ausente', 'no estoy presente', 'distraid', 'en otra parte'],
+  cansancio: ['cansad', 'cansancio', 'sin energia', 'sin fuerza', 'fatiga', 'bajon', 'flojo', 'floja', 'decaid', 'me arrastro', 'agotad', 'sin pilas', 'agotamiento'],
+  disperso: ['dispers', 'desconect', 'despist', 'concentr', 'en las nubes', 'piloto automatico', 'ausente', 'no estoy presente', 'distraid', 'en otra parte', 'examen', 'estudiar', 'enfoc', 'despejar'],
   dormir: ['dormir', 'insomnio', 'sueno', 'desvel', 'no duermo', 'dormido', 'descansar'],
   rumbo: ['rumbo', 'objetivo', 'perdido', 'sin sentido', 'que hacer con mi vida', 'motivac', 'proposito', 'meta', 'desorientad', 'estancad', 'decision', 'decidir', 'no se que hacer', 'no se por donde', 'elegir', 'escoger'],
   pendientes: ['pendiente', 'cerrar', 'procrastin', 'no acabo', 'tareas', 'aplazo', 'dejo para manana', 'sin terminar', 'lo dejo para luego', 'postergo', 'conversacion pendiente', 'evitando', 'evito', 'dar el paso'],
@@ -297,7 +302,7 @@ function vistaInicio() {
     $('#recs').innerHTML = !ui.estados.size
       ? '<div class="vacio">Cuéntame cómo estás o marca una o varias cosas de arriba y te propongo ejercicios.</div>'
       : r.length
-        ? r.map(x => tarjeta(x.e, `<div class="porque">Para: ${x.porque.map(nombreEstado).join(', ')}</div>`)).join('')
+        ? r.map(x => tarjeta(x.e, `<div class="porque">Para: ${x.porque.map(nombreEstado).join(', ')}</div>`, x.t)).join('')
         : '<div class="vacio">Nada encaja con ese tiempo o ese sitio. Prueba con más tiempo o activando «voz alta».</div>';
     enlazar($('#recs'));
   };
@@ -440,7 +445,29 @@ async function fuentesDescargadas(info) {
 
 const ICONO_DESCARGA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 
-async function vistaFicha(id) {
+const figura = f => `<figure class="ilustracion"><img src="${esc(f.src)}" alt="${esc(f.pie)}" loading="lazy" width="${f.ancho || 680}" height="${f.alto || 400}">
+  <figcaption>${esc(f.pie)}</figcaption></figure>`;
+
+// Código de autopolaridad: las posiciones agrupadas por tríada, cada una con su lámina
+function seccionPosiciones(e) {
+  const grupos = (e.triadas || [{ id: null }]).map(t => ({ t, ps: e.posiciones.filter(p => !t.id || p.triada === t.id) }));
+  return `<section class="bloque"><h2>Las posiciones</h2>
+    <p class="nota-laminas">Mano <b class="mano-d">D</b> = derecha · mano <b class="mano-i">I</b> = izquierda. En «Delante», tu derecha queda a la izquierda del dibujo, como en un espejo. Lo que aporta cada posición es según el método.</p>
+    ${grupos.map(({ t, ps }) => `${t.id ? `<h3 class="triada-titulo">${t.icono} Tríada de ${esc(t.nombre.toLowerCase())} <span>· ${esc(t.lema)}</span></h3>` : ''}
+      <ol class="posiciones">${ps.map(p => `<li value="${esc(p.n)}"><h4>Posición ${esc(p.n)} · ${esc(p.titulo)}</h4>
+        <p>${esc(p.manos)}</p>${p.para ? `<p class="para">${esc(p.para)}</p>` : ''}
+        ${p.laminas.map(l => `<img class="lamina" src="${esc(l.src)}" alt="${esc(l.alt)}" loading="lazy" width="490" height="420">`).join('')}</li>`).join('')}</ol>`).join('')}
+  </section>`;
+}
+
+// Tramo [desde, hasta) de una tríada dentro del audio completo, según las marcas de ese ritmo
+function tramoTriada(t, info) {
+  const m = id => info?.marcas.find(x => x.id === id);
+  const a = m(t.desde), b = m(t.hasta);
+  return a ? { desde: a.inicio, hasta: b ? b.inicio : info.duracion, titulo: `Tríada de ${t.nombre.toLowerCase()}` } : null;
+}
+
+async function vistaFicha(id, idTriada = null) {
   const e = ej(id);
   if (!e) return ir('#/coaching');
   if (e.tipo === 'lectura') return vistaLectura(e);
@@ -450,9 +477,13 @@ async function vistaFicha(id) {
     <h1>${esc(e.titulo)}</h1>
     <p class="ficha-meta">${esc(e.subtitulo || '')} · Sesión ${e.sesion} · ${e.minutos} min · ${TIPOS[e.tipo]}</p>
     ${req.length ? `<div class="meta">${req.map(r => `<span class="tag warm">${esc(r)}</span>`).join('')}</div>` : ''}
-    <section class="bloque"><h2>Para qué sirve</h2><p>${esc(e.para_que)}</p></section>
+    <section class="bloque"><h2>Para qué sirve</h2><p>${esc(e.para_que)}</p>
+      ${e.beneficios ? `<ul class="beneficios">${e.beneficios.map(itemLectura).join('')}</ul>` : ''}</section>
     <section class="bloque"><h2>Cuándo</h2><p>${esc(e.cuando)}</p></section>
-    <section class="bloque"><h2>${e.tipo === 'ficha' ? 'Cómo se hace' : 'Los pasos'}</h2><ol class="pasos">${e.pasos.map(p => `<li>${esc(p)}</li>`).join('')}</ol></section>
+    <section class="bloque"><h2>${e.tipo === 'ficha' ? 'Cómo se hace' : 'Los pasos'}</h2><ol class="pasos">${e.pasos.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
+      ${(e.ilustraciones || []).map(figura).join('')}</section>
+    ${e.variante ? `<section class="bloque"><h2>${esc(e.variante.titulo)}</h2><p>${esc(e.variante.intro)}</p>
+      <ol class="pasos">${e.variante.pasos.map(p => `<li>${esc(p)}</li>`).join('')}</ol>${e.variante.ilustracion ? figura(e.variante.ilustracion) : ''}</section>` : ''}
     ${e.puntos ? `<section class="bloque"><h2>Los puntos, por orden</h2><ol class="puntos">${e.puntos.map(p => `<li>${esc(p)}</li>`).join('')}</ol></section>` : ''}
     ${e.ilustracion ? `<section class="bloque"><h2>${esc(e.ilustracion.titulo)}</h2><figure class="ilustracion">
       <img src="${esc(e.ilustracion.src)}" alt="${esc(e.ilustracion.pie)}" loading="lazy" width="680" height="400">
@@ -461,7 +492,8 @@ async function vistaFicha(id) {
     ${lectura ? `<section class="bloque"><h2>Para entenderlo</h2><button class="card lectura-enlace" data-ir="#/ej/${lectura.id}">
       <h3>${esc(lectura.titulo)}</h3><div class="sub">Lectura · ${lectura.minutos} min · ${esc(lectura.subtitulo || '')}</div></button></section>` : ''}
     ${e.aviso ? `<p class="aviso">${esc(e.aviso)}</p>` : ''}
-    <div id="zona-empezar"></div>`;
+    <div id="zona-empezar"></div>
+    ${e.posiciones ? seccionPosiciones(e) : ''}`;
   enlazar();
   if (!e.audio) {
     if (e.tipo !== 'ficha') $('#zona-empezar').innerHTML = '<p class="consejos">El audio guiado de este ejercicio todavía está en preparación.</p>';
@@ -484,7 +516,20 @@ async function vistaFicha(id) {
     return;
   }
   if (disponibles.length && !infoDe(ui.ritmo)) ui.ritmo = disponibles[0][0];
+  let triada = (idTriada && e.triadas?.find(t => t.id === idTriada)) || null;   // con tríadas: null = el código completo
+  const durTriada = t => { const tr = tramoTriada(t, infoDe(ui.ritmo)); return tr ? fmtMin(tr.hasta - tr.desde) : ''; };
+  const pintarTriadas = () => app.querySelectorAll('[data-dur-triada]').forEach(s => {
+    const t = e.triadas.find(x => x.id === s.dataset.durTriada);
+    s.textContent = t ? durTriada(t) : fmtMin(infoDe(ui.ritmo).duracion);
+  });
   $('#zona-empezar').innerHTML = `
+    ${e.triadas && disponibles.length ? `<section class="bloque"><h2>Qué quieres hacer</h2>
+      <div class="opciones" role="radiogroup" aria-label="Qué quieres hacer">
+        <button role="radio" data-triada="" aria-checked="${!triada}"><b>Las 4 tríadas · <span data-dur-triada=""></span></b>
+          <span>El código completo, de la cabeza a las rodillas.</span></button>
+        ${e.triadas.map(t => `<button role="radio" data-triada="${t.id}" aria-checked="${triada?.id === t.id}"><b>${t.icono} ${esc(t.nombre)} · <span data-dur-triada="${t.id}"></span></b>
+          <span><i>${esc(t.lema)}.</i> ${esc(t.cuando)}</span></button>`).join('')}
+      </div></section>` : ''}
     ${hayExplicacion ? `<section class="bloque"><h2>Qué quieres escuchar</h2>
       <div class="seg" role="group" aria-label="Qué quieres escuchar">
         <button data-modo="guiado" aria-pressed="${modo === 'guiado'}" ${disponibles.length ? '' : 'disabled'}>Ejercicio guiado<span class="dur" id="dur-guiado">${disponibles.length ? ` · ${fmtMin(infoDe(ui.ritmo).duracion)}` : ''}</span></button>
@@ -535,7 +580,13 @@ async function vistaFicha(id) {
     ui.ritmo = b.dataset.ritmo; store.set('ritmo', ui.ritmo);
     app.querySelectorAll('[data-ritmo]').forEach(x => x.setAttribute('aria-pressed', x === b));
     const d = $('#dur-guiado'); if (d) d.textContent = ` · ${fmtMin(infoDe(ui.ritmo).duracion)}`;
+    if (e.triadas) pintarTriadas();
     pintarDescarga();
+  }));
+  if (e.triadas) pintarTriadas();
+  app.querySelectorAll('[data-triada]').forEach(b => b.addEventListener('click', () => {
+    triada = e.triadas.find(t => t.id === b.dataset.triada) || null;
+    app.querySelectorAll('[data-triada]').forEach(x => x.setAttribute('aria-checked', x === b));
   }));
   app.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => {
     modo = b.dataset.modo;
@@ -549,7 +600,9 @@ async function vistaFicha(id) {
     // suena la copia descargada si es la versión actual o si no hay conexión; si hay una nueva, la del servidor
     const usarLocal = local && (!infos[r] || infos[r].version === local.version);
     const fuentes = usarLocal ? await fuentesDescargadas(local).catch(() => null) : null;
-    iniciarSesion(e, usarLocal && fuentes ? local : infoDe(r), fuentes, { explicacion: r === 'explicacion' });
+    const info = usarLocal && fuentes ? local : infoDe(r);
+    const tramo = triada && r !== 'explicacion' ? tramoTriada(triada, info) : null;
+    iniciarSesion(e, info, fuentes, { explicacion: r === 'explicacion', tramo });
   });
 }
 
@@ -676,7 +729,7 @@ async function iniciarSesion(e, info, fuentes = null, opciones = {}) {
   app.innerHTML = `<div class="sesion">
       <div class="centro"><div class="paso" id="paso">Preparando…</div><div class="num" id="num"></div>
       <div class="linea" id="linea" role="slider" aria-label="Posición del audio" tabindex="0"><div class="barra"><i id="prog"></i></div></div>
-      <div class="tiempos"><span id="t-act">0:00</span><span id="t-total">${fmtMin(info.duracion)}</span></div></div>
+      <div class="tiempos"><span id="t-act">0:00</span><span id="t-total">${fmtMin(opciones.tramo ? opciones.tramo.hasta - opciones.tramo.desde : info.duracion)}</span></div></div>
       <div class="controles">
         <button id="ant" aria-label="Repetir paso"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
         <button id="pp" aria-label="Pausa"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
@@ -692,12 +745,14 @@ async function iniciarSesion(e, info, fuentes = null, opciones = {}) {
   a.preload = 'auto';
   const clip = new Audio();
   // En el móvil de Daniel: «Hola, Daniel.» antes del audio, y al final se funde con la versión que dice su nombre
-  const per = esDaniel() && info.personal ? info.personal : null;
+  // Una tríada sola: suena solo su tramo del audio, sin el saludo ni el final con el nombre
+  const tramo = opciones.tramo || null, T0 = tramo ? tramo.desde : 0;
+  const per = esDaniel() && info.personal && !tramo ? info.personal : null;
   const pf = per?.final || null;
   const fin = new Audio();
   if (pf) { fin.src = fuente(pf.archivo); fin.preload = 'auto'; }
   let enFinal = false;
-  const total = pf ? pf.desde + pf.duracion : info.duracion;
+  const total = tramo ? tramo.hasta - tramo.desde : pf ? pf.desde + pf.duracion : info.duracion;
   const activo = () => (enFinal ? fin : a);
   const ahora = () => (enFinal ? pf.desde + fin.currentTime : a.currentTime);
   const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -709,10 +764,11 @@ async function iniciarSesion(e, info, fuentes = null, opciones = {}) {
     for (let i = 1; i <= 10; i++) { await espera(30); fin.volume = i / 10; a.volume = 1 - i / 10; }
     a.pause(); a.volume = 1;
   }
-  const marcas = info.marcas, eventos = info.eventos || [];
+  const marcas = tramo ? info.marcas.filter(m => m.inicio >= tramo.desde - 0.05 && m.inicio < tramo.hasta - 0.05) : info.marcas;
+  const eventos = info.eventos || [];
   const vars = {}; let ciclos = 1, ocupado = false, pasoActual = -1;
   let disparados = new Set();
-  const datos = { id: e.id, titulo: e.titulo, ritmo: info.ritmo, inicio: Date.now(), vars, ciclos: 1 };
+  const datos = { id: e.id, titulo: tramo ? `${e.titulo} · ${tramo.titulo}` : e.titulo, ritmo: info.ritmo, inicio: Date.now(), vars, ciclos: 1 };
   window.__sesion = { a, clip, fin, vars, irA: t => irA(t), get enFinal() { return enFinal; }, get ciclos() { return ciclos; }, get ocupado() { return ocupado; } }; // para depurar
 
   const indicePaso = t => { let i = 0; marcas.forEach((m, k) => { if (t >= m.inicio - 0.05) i = k; }); return i; };
@@ -729,8 +785,8 @@ async function iniciarSesion(e, info, fuentes = null, opciones = {}) {
   const posicion = () => (destino ?? ahora());
   const pintar = (t = posicion()) => {
     const i = indicePaso(t);
-    $('#prog').style.width = `${Math.min(100, (t / total) * 100)}%`;
-    $('#t-act').textContent = fmtMin(t);
+    $('#prog').style.width = `${Math.min(100, Math.max(0, (t - T0) / total) * 100)}%`;
+    $('#t-act').textContent = fmtMin(Math.max(0, t - T0));
     if (i === pasoActual) return;
     pasoActual = i;
     $('#paso').textContent = marcas[i].titulo;
@@ -768,6 +824,11 @@ async function iniciarSesion(e, info, fuentes = null, opciones = {}) {
   const reloj = setInterval(() => {
     if (ocupado || activo().paused || destino !== null) return;
     pintar();
+    if (tramo) {   // se apaga en los últimos 2 s del tramo y termina
+      const queda = tramo.hasta - a.currentTime;
+      a.volume = Math.max(0, Math.min(1, queda / 2));
+      if (queda <= 0) { terminar(true); return; }
+    }
     if (enFinal) return;
     if (pf && a.currentTime >= pf.desde && a.currentTime < pf.desde + 0.6) { pasarAlFinal(); return; }
     const i = eventos.findIndex((ev, k) => !disparados.has(k) && a.currentTime >= ev.t - 0.08);
@@ -776,7 +837,7 @@ async function iniciarSesion(e, info, fuentes = null, opciones = {}) {
 
   const buscar = t => {
     if (ocupado) return;
-    destino = Math.max(0, Math.min(t, total - 0.5));
+    destino = Math.max(T0, Math.min(t, T0 + total - 0.5));
     pintar(destino);
     clearTimeout(temporizador);
     temporizador = setTimeout(() => { const t2 = destino; destino = null; irA(t2); pintar(t2); }, 350);
@@ -789,7 +850,7 @@ async function iniciarSesion(e, info, fuentes = null, opciones = {}) {
   const linea = $('#linea');
   const tocarLinea = ev => {
     const r = linea.getBoundingClientRect();
-    buscar(Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * total);
+    buscar(T0 + Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * total);
   };
   linea.addEventListener('pointerdown', ev => { linea.setPointerCapture(ev.pointerId); tocarLinea(ev); });
   linea.addEventListener('pointermove', ev => { if (linea.hasPointerCapture(ev.pointerId)) tocarLinea(ev); });
@@ -839,6 +900,7 @@ async function iniciarSesion(e, info, fuentes = null, opciones = {}) {
     if (!finSesion) return;   // ha salido durante el saludo
     a.currentTime = per.salto || 0;
   } else if (pf) $('#t-total').textContent = fmtMin(total);
+  if (T0) a.currentTime = T0;
   a.play().catch(() => { $('#pp').innerHTML = ICONO_PLAY; });
 }
 
@@ -1098,7 +1160,7 @@ function rutear() {
   if (finSesion && !location.hash.startsWith('#/sesion')) { const f = finSesion; finSesion = null; f(); return; }
   const h = location.hash || '#/';
   window.scrollTo(0, 0);
-  if (h.startsWith('#/ej/')) return vistaFicha(decodeURIComponent(h.slice(5)));
+  if (h.startsWith('#/ej/')) { const [id, t] = h.slice(5).split('/').map(decodeURIComponent); return vistaFicha(id, t); }
   if (h === '#/catalogo') return vistaCatalogo();
   if (h === '#/fin') return vistaFin();
   if (h === '#/coaching') return vistaInicio();

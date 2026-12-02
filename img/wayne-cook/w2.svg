@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 420" role="img" aria-label="Anclaje: las yemas de los dedos de las dos manos unidas formando una pirámide delante del pecho"><title>Anclaje: las yemas de los dedos de las dos manos unidas formando una pirámide delante del pecho</title><style>
+.piel{fill:#fbd9e6;stroke:#c2306f;stroke-width:3;stroke-linejoin:round}
+.o{stroke:#c2306f;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.f{stroke:#fbd9e6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.t{font:600 13px system-ui,-apple-system,sans-serif;fill:#8a2050;text-anchor:middle}
+.l{font:700 12px system-ui,-apple-system,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.s{font:500 11px system-ui,-apple-system,sans-serif;fill:#8a2050;text-anchor:middle;opacity:.75}
+</style>
+<ellipse cx="170" cy="215" rx="160" ry="196" fill="#fbe7ee"/>
+<path class="piel" d="M30 420 L46 300 Q170 270 294 300 L310 420 Z" opacity=".55"/>
+<path class="piel" d="M98 400 L104 310 Q108 270 124 240 L158 160 Q166 144 170 150 L170 156 L138 246 Q134 256 140 262 L170 282 L170 296 L142 302 Q134 318 138 340 L140 400 Z"/><path d="M128 250 L160 168 M118 262 L150 186 M112 280 L140 206" stroke="#c2306f" stroke-width="2" fill="none" opacity=".55"/>
+<path class="piel" d="M242 400 L236 310 Q232 270 216 240 L182 160 Q174 144 170 150 L170 156 L202 246 Q206 256 200 262 L170 282 L170 296 L198 302 Q206 318 202 340 L200 400 Z"/><path d="M212 250 L180 168 M222 262 L190 186 M228 280 L200 206" stroke="#c2306f" stroke-width="2" fill="none" opacity=".55"/>
+<text class="t" x="170" y="36">Se tocan solo las yemas</text>
+<path d="M170 76 V136" stroke="#c2306f" stroke-width="2" stroke-dasharray="4 4"/>
+<text class="t" x="170" y="68">y las palmas quedan separadas</text></svg>
